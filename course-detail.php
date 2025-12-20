@@ -21,8 +21,7 @@ $stmt->bindValue(':course_id', $course_id, PDO::PARAM_INT);
 $stmt->execute();
 $modules = $stmt->fetchAll();
 
-$sql = "SELECT r.*, u.name as user_name FROM reviews r 
-        LEFT JOIN users u ON r.user_id = u.id 
+$sql = "SELECT r.* FROM reviews r 
         WHERE r.course_id = :course_id AND r.status = 'approved' 
         ORDER BY r.created_at DESC LIMIT 5";
 $stmt = $conn->prepare($sql);
@@ -129,29 +128,18 @@ $relatedCourses = array_slice($relatedCourses, 0, 3);
                       <h2 class="accordion-header">
                         <button class="accordion-button <?php echo $index > 0 ? 'collapsed' : ''; ?>" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $module['id']; ?>">
                           <i class="bi bi-folder2-open me-2"></i>
-                          <?php echo htmlspecialchars($module['title']); ?>
+                          <?php echo htmlspecialchars($module['module_title'] ?? ''); ?>
+                          <?php if (!empty($module['duration'])): ?>
+                            <span class="badge bg-primary ms-auto"><?php echo htmlspecialchars($module['duration']); ?></span>
+                          <?php endif; ?>
                         </button>
                       </h2>
                       <div id="collapse<?php echo $module['id']; ?>" class="accordion-collapse collapse <?php echo $index == 0 ? 'show' : ''; ?>" data-bs-parent="#moduleAccordion">
                         <div class="accordion-body">
-                          <?php
-                          $sql_lessons = "SELECT * FROM lessons WHERE module_id = :module_id ORDER BY order_position";
-                          $stmt_lessons = $conn->prepare($sql_lessons);
-                          $stmt_lessons->bindValue(':module_id', $module['id'], PDO::PARAM_INT);
-                          $stmt_lessons->execute();
-                          $lessons = $stmt_lessons->fetchAll();
-                          ?>
-                          <?php if (count($lessons) > 0): ?>
-                            <ul class="list-unstyled mb-0">
-                              <?php foreach ($lessons as $lesson): ?>
-                                <li class="mb-2">
-                                  <i class="bi bi-play-circle text-primary me-2"></i>
-                                  <?php echo htmlspecialchars($lesson['title']); ?>
-                                </li>
-                              <?php endforeach; ?>
-                            </ul>
+                          <?php if (!empty($module['module_description'])): ?>
+                            <p class="text-muted mb-0"><?php echo htmlspecialchars($module['module_description']); ?></p>
                           <?php else: ?>
-                            <p class="text-muted mb-0">Belum ada materi pelajaran</p>
+                            <p class="text-muted mb-0">Deskripsi modul tidak tersedia.</p>
                           <?php endif; ?>
                         </div>
                       </div>
@@ -178,14 +166,16 @@ $relatedCourses = array_slice($relatedCourses, 0, 3);
                         </div>
                       </div>
                       <div class="flex-grow-1">
-                        <h6 class="mb-1"><?php echo htmlspecialchars($review['user_name'] ?? 'User'); ?></h6>
+                        <h6 class="mb-1"><?php echo htmlspecialchars($review['user_name'] ?? 'Anonymous'); ?></h6>
                         <div class="mb-2">
-                          <?php for ($i = 0; $i < 5; $i++): ?>
-                            <i class="bi bi-star-fill <?php echo $i < $review['rating'] ? 'text-warning' : 'text-muted'; ?>"></i>
+                          <?php 
+                          $rating = $review['rating'] ?? 5;
+                          for ($i = 0; $i < 5; $i++): ?>
+                            <i class="bi bi-star-fill <?php echo $i < $rating ? 'text-warning' : 'text-muted'; ?>"></i>
                           <?php endfor; ?>
                           <span class="text-muted small ms-2"><?php echo date('d M Y', strtotime($review['created_at'])); ?></span>
                         </div>
-                        <p class="text-muted mb-0"><?php echo htmlspecialchars($review['comment']); ?></p>
+                        <p class="text-muted mb-0"><?php echo htmlspecialchars($review['review_text'] ?? ''); ?></p>
                       </div>
                     </div>
                   </div>

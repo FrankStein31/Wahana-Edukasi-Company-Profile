@@ -297,18 +297,29 @@ $allCategories = getAllCategories($conn);
               <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
                 <div class="card border-0 shadow-sm p-4">
                   <div class="d-flex align-items-center mb-3">
-                    <img src="assets/img/testimonials/testimonials-1.jpg" alt="<?php echo htmlspecialchars($testimonial['name']); ?>" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                    <?php if ($testimonial['image']): ?>
+                      <img src="<?php echo htmlspecialchars($testimonial['image']); ?>" alt="<?php echo htmlspecialchars($testimonial['name']); ?>" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                    <?php else: ?>
+                      <div class="rounded-circle me-3 bg-primary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                      </div>
+                    <?php endif; ?>
                     <div>
                       <h6 class="mb-0"><?php echo htmlspecialchars($testimonial['name']); ?></h6>
                       <small class="text-muted"><?php echo htmlspecialchars($testimonial['role'] ?? 'Peserta'); ?></small>
                     </div>
                   </div>
                   <div class="mb-3">
-                    <?php for ($i = 0; $i < 5; $i++): ?>
+                    <?php 
+                    $rating = $testimonial['rating'] ?? 5;
+                    for ($i = 0; $i < $rating; $i++): ?>
                       <i class="bi bi-star-fill text-warning"></i>
                     <?php endfor; ?>
+                    <?php for ($i = $rating; $i < 5; $i++): ?>
+                      <i class="bi bi-star text-warning"></i>
+                    <?php endfor; ?>
                   </div>
-                  <p class="text-muted mb-0"><?php echo htmlspecialchars($testimonial['message']); ?></p>
+                  <p class="text-muted mb-0"><?php echo htmlspecialchars($testimonial['testimonial'] ?? ''); ?></p>
                 </div>
               </div>
             <?php endforeach; ?>
