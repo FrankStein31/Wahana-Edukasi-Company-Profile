@@ -390,9 +390,6 @@ $allCategories = getAllCategories($conn);
 
     <div class="container copyright text-center py-4 border-top">
       <p class="mb-2">© <strong class="px-1">Wahana Edukasi</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/" class="text-decoration-none">BootstrapMade</a>
-      </div>
     </div>
   </footer>
 
