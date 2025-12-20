@@ -114,7 +114,7 @@ chmod 755 uploads/testimonials/
 
 #### Default Admin Credentials:
 - **Username**: `admin`
-- **Password**: `admin123`
+- **Password**: `password`
 
 > ⚠️ **PENTING**: Segera ubah password default setelah login pertama kali!
 
