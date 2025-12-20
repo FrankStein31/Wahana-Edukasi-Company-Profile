@@ -19,7 +19,7 @@ $sql_messages = "SELECT COUNT(*) as total FROM contact_messages WHERE status = '
 $stmt = $conn->query($sql_messages);
 $total_messages = $stmt->fetch()['total'];
 
-$sql_testimonials = "SELECT COUNT(*) as total FROM testimonials WHERE status = 'pending'";
+$sql_testimonials = "SELECT COUNT(*) as total FROM testimonials WHERE status = 'active'";
 $stmt = $conn->query($sql_testimonials);
 $total_testimonials = $stmt->fetch()['total'];
 
@@ -85,40 +85,40 @@ $recent_messages = $conn->query("SELECT * FROM contact_messages ORDER BY created
 
 <body>
 
-  <div class="sidebar">
-    <div class="px-3 mb-4">
-      <h4 class="mb-0">Wahana Edukasi</h4>
-      <small>Admin Panel</small>
+    <div class="sidebar">
+        <div class="px-3 mb-4">
+        <h4 class="mb-0">Wahana Edukasi</h4>
+        <small>Admin Panel</small>
+        </div>
+        
+        <nav class="nav flex-column">
+        <a class="nav-link active" href="dashboard.php">
+            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+        </a>
+        <a class="nav-link" href="manage-courses.php">
+            <i class="bi bi-book me-2"></i>Kelola Kursus
+        </a>
+        <a class="nav-link" href="manage-categories.php">
+            <i class="bi bi-folder me-2"></i>Kelola Kategori
+        </a>
+        <a class="nav-link" href="manage-testimonials.php">
+            <i class="bi bi-chat-quote me-2"></i>Kelola Testimoni
+        </a>
+        <a class="nav-link" href="manage-faqs.php">
+            <i class="bi bi-question-circle me-2"></i>Kelola FAQ
+        </a>
+        <a class="nav-link" href="manage-messages.php">
+            <i class="bi bi-envelope me-2"></i>Pesan Kontak
+        </a>
+        <hr class="text-white">
+        <a class="nav-link" href="../index.php" target="_blank">
+            <i class="bi bi-globe me-2"></i>Lihat Website
+        </a>
+        <a class="nav-link" href="logout.php">
+            <i class="bi bi-box-arrow-right me-2"></i>Logout
+        </a>
+        </nav>
     </div>
-    
-    <nav class="nav flex-column">
-      <a class="nav-link active" href="dashboard.php">
-        <i class="bi bi-speedometer2 me-2"></i>Dashboard
-      </a>
-      <a class="nav-link" href="manage-courses.php">
-        <i class="bi bi-book me-2"></i>Kelola Kursus
-      </a>
-      <a class="nav-link" href="manage-categories.php">
-        <i class="bi bi-folder me-2"></i>Kelola Kategori
-      </a>
-      <a class="nav-link" href="manage-testimonials.php">
-        <i class="bi bi-chat-quote me-2"></i>Kelola Testimoni
-      </a>
-      <a class="nav-link" href="manage-faqs.php">
-        <i class="bi bi-question-circle me-2"></i>Kelola FAQ
-      </a>
-      <a class="nav-link" href="manage-messages.php">
-        <i class="bi bi-envelope me-2"></i>Pesan Kontak
-      </a>
-      <hr class="text-white">
-      <a class="nav-link" href="../index.php" target="_blank">
-        <i class="bi bi-globe me-2"></i>Lihat Website
-      </a>
-      <a class="nav-link" href="logout.php">
-        <i class="bi bi-box-arrow-right me-2"></i>Logout
-      </a>
-    </nav>
-  </div>
 
   <div class="main-content">
     <nav class="navbar navbar-expand navbar-custom mb-4 rounded">

@@ -161,6 +161,34 @@ insert  into `courses`(`id`,`category_id`,`title`,`slug`,`description`,`price`,`
 (8,2,'Game Level Design','game-level-design','Mempelajari teknik mendesain level game yang engaging dan fun to play.',100000.00,'Belum ada ulasan','Intermediate','Ashafiul Fauzan Dharta',NULL,1,'active','2025-12-19 21:24:36','2025-12-19 21:24:36'),
 (9,3,'Digital Marketing (Jurusan Teknologi Multimedia Kreatif)','digital-marketing-multimedia','Strategi digital marketing khusus untuk industri multimedia kreatif.',100000.00,'45 Materi','Beginner','Ashafiul Fauzan Dharta',NULL,1,'active','2025-12-19 21:24:36','2025-12-19 21:24:36');
 
+/*Table structure for table `course_modules` */
+
+CREATE TABLE `course_modules` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `course_id` int NOT NULL,
+  `module_title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `module_description` text COLLATE utf8mb4_unicode_ci,
+  `duration` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `order_position` int DEFAULT '0',
+  `status` enum('active','inactive') COLLATE utf8mb4_unicode_ci DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `course_id` (`course_id`),
+  CONSTRAINT `course_modules_ibfk_1` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+/*Data for the table `course_modules` */
+
+insert  into `course_modules`(`id`,`course_id`,`module_title`,`module_description`,`duration`,`order_position`,`status`,`created_at`,`updated_at`) values 
+(1,1,'Pengenalan Teknologi Informasi','Memahami dasar-dasar teknologi informasi dan komunikasi','2 jam',1,'active','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(2,1,'Perangkat Keras Komputer','Mengenal komponen-komponen perangkat keras komputer','3 jam',2,'active','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(3,1,'Sistem Operasi','Memahami berbagai sistem operasi dan fungsinya','2.5 jam',3,'active','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(4,9,'Pengenalan Digital Marketing','Dasar-dasar pemasaran digital dan strateginya','2 jam',1,'active','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(5,9,'SEO dan SEM','Optimasi mesin pencari dan iklan berbayar','3 jam',2,'active','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(6,8,'Konsep Dasar Game Design','Memahami prinsip-prinsip desain game','2 jam',1,'active','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(7,8,'Level Design Fundamentals','Teknik mendesain level yang menarik','3 jam',2,'active','2025-12-20 10:00:00','2025-12-20 10:00:00');
+
 /*Table structure for table `faqs` */
 
 CREATE TABLE `faqs` (
@@ -195,6 +223,31 @@ CREATE TABLE `newsletter_subscribers` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 /*Data for the table `newsletter_subscribers` */
+
+/*Table structure for table `reviews` */
+
+CREATE TABLE `reviews` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `course_id` int NOT NULL,
+  `user_id` int DEFAULT NULL,
+  `user_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rating` int NOT NULL,
+  `review_text` text COLLATE utf8mb4_unicode_ci,
+  `status` enum('pending','approved','rejected') COLLATE utf8mb4_unicode_ci DEFAULT 'pending',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `course_id` (`course_id`),
+  CONSTRAINT `reviews_ibfk_1` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+/*Data for the table `reviews` */
+
+insert  into `reviews`(`id`,`course_id`,`user_id`,`user_name`,`rating`,`review_text`,`status`,`created_at`,`updated_at`) values 
+(1,1,NULL,'Ahmad Rizki',5,'Materi sangat mudah dipahami dan instruktur sangat membantu!','approved','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(2,1,NULL,'Siti Nurhaliza',4,'Kursus yang bagus untuk pemula. Penjelasan sangat detail.','approved','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(3,9,NULL,'Budi Santoso',5,'Sangat membantu untuk memahami digital marketing dari nol!','approved','2025-12-20 10:00:00','2025-12-20 10:00:00'),
+(4,8,NULL,'Diana Puspita',5,'Materi game design sangat lengkap dan mudah diikuti.','approved','2025-12-20 10:00:00','2025-12-20 10:00:00');
 
 /*Table structure for table `testimonials` */
 

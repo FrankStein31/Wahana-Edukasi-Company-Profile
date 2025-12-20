@@ -66,7 +66,7 @@ function getAllCategories($conn) {
 }
 
 function getTestimonials($conn, $limit = null) {
-    $sql = "SELECT * FROM testimonials WHERE status = 'approved' ORDER BY created_at DESC";
+    $sql = "SELECT * FROM testimonials WHERE status = 'active' ORDER BY created_at DESC";
     if ($limit) {
         $sql .= " LIMIT :limit";
     }
@@ -79,7 +79,7 @@ function getTestimonials($conn, $limit = null) {
 }
 
 function getFaqs($conn) {
-    $sql = "SELECT * FROM faqs WHERE status = 'active' ORDER BY display_order, created_at";
+    $sql = "SELECT * FROM faqs WHERE status = 'active' ORDER BY order_position, created_at";
     $stmt = $conn->prepare($sql);
     $stmt->execute();
     return $stmt->fetchAll();
