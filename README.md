@@ -1,7 +1,6 @@
 # 🎓 Wahana Edukasi - Company Profile
 
 <div align="center">
-  <img src="assets/img/logo.png" alt="Wahana Edukasi Logo" width="200"/>
   
   [![PHP Version](https://img.shields.io/badge/PHP-8.0%2B-blue.svg)](https://www.php.net/)
   [![MySQL](https://img.shields.io/badge/MySQL-8.0-orange.svg)](https://www.mysql.com/)
@@ -228,39 +227,6 @@ Aplikasi ini menerapkan best practices untuk keamanan:
 4. **Session Management** - Secure session handling untuk autentikasi
 5. **File Upload Validation** - Validasi tipe dan ukuran file upload
 6. **Access Control** - Middleware untuk proteksi halaman admin
-
----
-
-## 🎨 Customization
-
-### Mengubah Logo
-Ganti file logo di `assets/img/logo.png` dengan logo Anda.
-
-### Mengubah Warna Theme
-Edit file `assets/css/main.css` pada bagian `:root` variables:
-```css
-:root {
-  --color-primary: #your-color;
-  --color-secondary: #your-color;
-}
-```
-
-### Menambah Halaman Baru
-1. Buat file PHP baru di root directory
-2. Include header dan footer dari template
-3. Tambahkan link di navigation menu
-
----
-
-## 📝 To-Do / Roadmap
-
-- [ ] Implementasi payment gateway untuk pembayaran kursus
-- [ ] Fitur user registration dan login untuk siswa
-- [ ] Dashboard siswa untuk tracking progress
-- [ ] Email notification system
-- [ ] Multi-language support
-- [ ] API untuk mobile app integration
-- [ ] Advanced analytics dan reporting
 
 ---
 
