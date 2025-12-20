@@ -91,7 +91,8 @@ $popularCourses = getPopularCourses($conn, 3);
                   <?php endforeach; ?>
                 </div>
                 <div class="mt-4">
-                  <a href="katalog.php" class="btn btn-outline-primary w-100 rounded-pill">Tampilkan Semua</a>
+                  <a href="katalog.php" class="btn btn-outline-primary w-100 rounded-pill">Tampilkan Semua</a> <br>
+                  <!-- <a href="https://edukasi.wahanamediadigital.com/courses" class="btn btn-outline-primary w-100 rounded-pill">Pergi ke Website Asli</a> -->
                 </div>
               </div>
             </div>

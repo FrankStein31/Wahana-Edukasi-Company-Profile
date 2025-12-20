@@ -52,7 +52,7 @@ $allCategories = getAllCategories($conn);
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a href="#" class="btn-getstarted">Login</a>
+      <a href="admin/login.php" class="btn btn-primary rounded-pill px-4">Login</a>
 
     </div>
   </header>

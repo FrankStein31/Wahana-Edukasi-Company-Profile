@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="row g-4">
           <div class="col-lg-5">
             <div class="card border-0 shadow-sm h-100 bg-primary text-white p-4">
-              <h4 class="mb-4">Informasi Kontak</h4>
+              <h4 class="mb-4 text-white">Informasi Kontak</h4>
               <p class="mb-4">Kami siap membantu kebutuhan kamu. Silakan hubungi kami lewat informasi di bawah ini.</p>
               
               <div class="mb-4">
@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <i class="bi bi-geo-alt fs-4"></i>
                   </div>
                   <div>
-                    <h6 class="mb-1">Lokasi Kami</h6>
+                    <h6 class="mb-1 text-white">Lokasi Kami</h6>
                     <p class="mb-0 small">Jl. Mawar Kuali 8,<br>Sukapura, Kec. Kiaracondong, Kota Bandung</p>
                   </div>
                 </div>
@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <i class="bi bi-telephone fs-4"></i>
                   </div>
                   <div>
-                    <h6 class="mb-1">Nomor Telepon</h6>
+                    <h6 class="mb-1 text-white">Nomor Telepon</h6>
                     <p class="mb-0 small">+62 1234 1234 +9<br>+62 1234 1234 +2</p>
                   </div>
                 </div>
@@ -120,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <i class="bi bi-envelope fs-4"></i>
                   </div>
                   <div>
-                    <h6 class="mb-1">Alamat Email</h6>
+                    <h6 class="mb-1 text-white">Alamat Email</h6>
                     <p class="mb-0 small">wahanamediadidital@gmail.com<br>wahanamediadidital@example.com</p>
                   </div>
                 </div>
